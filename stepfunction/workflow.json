@@ -1,0 +1,49 @@
+{
+  "Comment": "EBS Volume Optimization Workflow",
+  "StartAt": "FindGP2Volumes",
+  "States": {
+    "FindGP2Volumes": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "FindGP2Volumes",
+        "Payload": {}
+      },
+      "ResultSelector": {
+        "volumes.$": "$.Payload.volumes"
+      },
+      "Next": "ConvertGP2ToGP3"
+    },
+    "ConvertGP2ToGP3": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "ConvertGP2ToGP3",
+        "Payload.$": "$"
+      },
+      "ResultSelector": {
+        "results.$": "$.Payload.results"
+      },
+      "Next": "LogEBSConversion"
+    },
+    "LogEBSConversion": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "LogEBSConversion",
+        "Payload.$": "$"
+      },
+      "ResultPath": null,
+      "Next": "NotifyEBSConversion"
+    },
+    "NotifyEBSConversion": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "NotifyEBSConversion",
+        "Payload.$": "$"
+      },
+      "End": true
+    }
+  }
+}
