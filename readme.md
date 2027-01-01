@@ -251,13 +251,14 @@ Through this project, I gained practical experience with:
 
 ---
 
+##  Conclusion
+
+This project demonstrates an automated AWS EBS volume optimization workflow using serverless services. It reduces manual effort by identifying eligible GP2 volumes, initiating GP3 modifications, recording execution details, and sending email notifications.
+
+---
+
 ##  Author
 
 **Ankita Jagtap**
 
 AWS Cloud & DevOps Engineer
----
-
-##  Conclusion
-
-This project demonstrates an automated AWS EBS volume optimization workflow using serverless services. It reduces manual effort by identifying eligible GP2 volumes, initiating GP3 modifications, recording execution details, and sending email notifications.
